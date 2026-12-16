@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mergeprism"
+version = "0.4.0"
+description = "Find minimal combinations of Git changes that break a check"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {file = "LICENSE"}
+
+[project.scripts]
+mergeprism = "mergeprism:main"
+mergeprism-web = "prism_ui:web"
+mergeprism-desktop = "prism_ui:desktop"
+
+[tool.setuptools]
+py-modules = ["mergeprism", "prism_cases"]
+packages = ["prism_ui"]
+
+[tool.setuptools.package-data]
+prism_ui = ["*.html"]
+
+[project.urls]
+Repository = "https://github.com/minttears01-glitch/oss_ntmi"
+Issues = "https://github.com/minttears01-glitch/oss_ntmi/issues"

@@ -1,0 +1,13 @@
+name: Workflow improvement
+description: Suggest an improvement for a real merge or release workflow.
+body:
+  - type: textarea
+    attributes:
+      label: What decision are you trying to make?
+      description: Describe the current workflow and what is missing.
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: Example outcome
+      description: A small synthetic example would help us evaluate the change.
