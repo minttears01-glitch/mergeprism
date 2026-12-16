@@ -31,7 +31,7 @@ or verdicts. Contributions are licensed under Apache-2.0.
 ## Release files
 
 With Python 3.11+, setuptools and wheel installed, run
-`python tools/build_release.py v0.4.0` using the tag matching pyproject.toml.
+`python tools/build_release.py v0.5.0` using the tag matching pyproject.toml.
 The wheel, offline demo and SHA256SUMS are written under dist. Publishing a
 GitHub release runs this build on its tag after the tests pass and attaches
 the files to that release.

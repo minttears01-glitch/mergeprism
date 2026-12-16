@@ -28,6 +28,21 @@ should pass. Stop the server with Ctrl+C.
 **Use trusted changes only.** Tests run with your permissions.
 Read [Security](SECURITY.md) before running checks on real projects.
 
+## Python unittest
+
+With MergePrism installed, run a named test class without adding a JUnit plugin.
+
+```sh
+mergeprism --junit prism-tests.xml branch-a branch-b -- mergeprism-unittest tests.test_cart.CartTests
+```
+
+Omit the class name to discover tests from the snapshot root. Subtests share
+their parent test ID. A skipped subtest marks its parent skipped unless a more
+severe outcome occurs. Expected failures count as skips and unexpected
+successes count as failures. The runner refuses to overwrite a report.
+
+[Case study: eight passing runs, one missing test](docs/replay.md)
+
 ## Case-level regressions and single-file experiments
 
 The Web demo enables both features. For a trusted project with pytest installed:

@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.5.0
+
+- Added mergeprism-unittest for per-test comparisons using the Python standard library.
+- Added a bilingual project site and interactive reports for the demo and a
+  [historical replay](docs/replay.md) of more-itertools.
+
 ## 0.4.0
 
 First public release. The local CLI, web app and desktop launcher share the

@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "mergeprism"
-version = "0.4.0"
+version = "0.5.0"
 description = "Find minimal combinations of Git changes that break a check"
 readme = "README.md"
 requires-python = ">=3.10"
@@ -14,9 +14,10 @@ license = {file = "LICENSE"}
 mergeprism = "mergeprism:main"
 mergeprism-web = "prism_ui:web"
 mergeprism-desktop = "prism_ui:desktop"
+mergeprism-unittest = "prism_unittest:main"
 
 [tool.setuptools]
-py-modules = ["mergeprism", "prism_cases"]
+py-modules = ["mergeprism", "prism_cases", "prism_unittest"]
 packages = ["prism_ui"]
 
 [tool.setuptools.package-data]

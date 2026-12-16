@@ -27,6 +27,20 @@ python -m prism_ui
 実際のコードを調べるときは、信頼できる変更とコマンドを使ってください。
 一時フォルダーでの実行にもユーザーの権限があります。
 
+## Python 標準の unittest で比較する
+
+MergePrism のインストール後、ブランチと対象のテストクラスを指定します。
+
+```sh
+mergeprism --junit prism-tests.xml branch-a branch-b -- mergeprism-unittest tests.test_cart.CartTests
+```
+
+クラス名を省略するとルートから自動検出します。サブテストは親単位で集計し、
+失敗やエラーがなければ一部のスキップも親のスキップとして記録します。
+想定内の失敗はスキップ、予期しない成功は失敗扱いです。
+
+[実測例：8回すべて成功しても検出できたテストの消失](docs/replay.md)
+
 ## v0.3 の詳細分析
 
 Web デモは JUnit のテスト比較と、1ファイルずつ戻す実験を自動実行します。

@@ -23,7 +23,9 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           cd "dist/$GITHUB_REF_NAME"
+          cp ../../docs/social.png ../../docs/replay.html .
+          sha256sum social.png replay.html >> SHA256SUMS
           sha256sum -c SHA256SUMS
           python -m pip install --no-deps ./*.whl
           mergeprism --help
-          gh release upload "$GITHUB_REF_NAME" ./*.html ./*.whl SHA256SUMS --repo "$GITHUB_REPOSITORY"
+          gh release upload "$GITHUB_REF_NAME" ./*.html ./*.whl ./social.png SHA256SUMS --repo "$GITHUB_REPOSITORY"

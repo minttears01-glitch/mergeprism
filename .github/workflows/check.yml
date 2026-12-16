@@ -25,3 +25,4 @@ jobs:
       - run: mergeprism --help
       - run: mergeprism-web --help
       - run: mergeprism-desktop --help
+      - run: mergeprism-unittest --help

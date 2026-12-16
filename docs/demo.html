@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MergePrism · Merge review</title>
+<style>
+*{box-sizing:border-box}
+:root{--line:#d9ddd8;--paper:#f6f7f3;--ink:#192b27;--muted:#586962;--green:#147357;--red:#b83621;--amber:#845310;--mono:ui-monospace,"SFMono-Regular",Consolas,"Liberation Mono",monospace}
+body{margin:0;background:var(--paper);color:var(--ink);font:14px/1.5 system-ui,sans-serif}
+main,header{max-width:1500px;padding:0 4%;margin:auto}
+header,.bar,nav,.legend,footer,#choices,.tabs,.trial,.stats,.ref{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header{height:67px;font-size:19px;letter-spacing:-.7px;border-bottom:1px solid var(--line)}
+header svg{width:30px}
+header span{color:#a2ada4}
+#repo,small,code,.stats,.trial{font:13px/1.5 var(--mono);letter-spacing:0}
+small,p,summary,footer{color:var(--muted)}
+header small{margin-left:auto;font-size:12px}
+.bar{justify-content:space-between;margin:24px 0 16px}
+h1{font-size:30px;line-height:1.2;letter-spacing:-1.2px;margin:0}
+h2{font-size:17px;line-height:1.4;letter-spacing:-.45px;margin:0}
+button{background:white;border:1px solid #c9cfca;border-radius:6px;color:inherit;cursor:pointer;font:inherit;font-weight:500;padding:8px 14px;overflow-wrap:anywhere}
+button:hover{background:#edf2ed;border-color:#88998c}
+:focus-visible{outline:3px solid #3977b8;outline-offset:3px}
+button:disabled{opacity:.55;cursor:default}
+#save{font-size:13px}
+nav{margin:0 0 20px}
+.tabs{border:1px solid #c9cfca;border-radius:7px;gap:0;overflow:hidden}
+.tabs button{border:none;border-radius:0;background:transparent;color:var(--muted);padding:9px 16px}
+.tabs button:focus-visible{outline-offset:-3px}
+.tabs button.active{background:#e0e8e1;color:#1a4736;font-weight:650}
+#choices{gap:10px}
+label{font:13px var(--mono);display:flex;align-items:center;gap:5px;overflow-wrap:anywhere;cursor:pointer}
+input{width:15px;height:15px;accent-color:#1c6449}
+#run{margin-left:auto;background:#1b4737;color:white;border-color:#1b4737;padding:9px 20px}
+#run:hover{background:#23674d}
+#error{color:var(--red)}
+#error:empty{display:none}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(310px,31%);border:1px solid var(--line);background:white;border-radius:10px;overflow:hidden}
+article{min-width:0;display:flex;flex-direction:column}
+.graphbar,.legend{padding:17px 22px;display:flex;align-items:center;flex-wrap:wrap;justify-content:space-between;gap:8px}
+.legend{font-size:12px;border-top:1px solid var(--line);justify-content:flex-start;gap:16px}
+.viewport{overflow:auto;max-height:545px;flex:1;display:grid;align-items:center;background:radial-gradient(#e0e5de .8px,transparent .85px) 0 0/16px 16px;border-top:1px solid var(--line);min-height:310px}
+#space{width:100%;display:block}
+#empty{margin:auto;padding:30px;text-align:center;max-width:420px}
+#space:empty{display:none}
+g[role]{cursor:pointer;outline:none}
+g[role]:hover rect,g[role]:focus-visible rect{stroke:#1b4455;stroke-width:2.5px}
+aside{border-left:1px solid var(--line);min-width:0;background:#fcfcfa}
+section,details{padding:20px 22px;overflow-wrap:anywhere}
+section+section{border-top:1px solid var(--line)}
+#kind{font-weight:600;display:block;margin-bottom:6px;font-size:12px}
+#result{max-height:420px;overflow:auto}
+#result details{padding:9px 0 0;border:0;border-top:1px solid var(--line);margin:9px 0;background:transparent;font-size:13px}
+#result p,#plans p{margin:8px 0}
+#result small{display:block;margin-top:6px;font-size:12px}
+#result h3{margin:18px 0 7px;font-size:13px}
+.trial,.ref{padding:7px 0;border-top:1px solid #e5e8e3;justify-content:space-between;font-size:12px}
+.trial span{max-width:100%;overflow-wrap:anywhere}
+.ref{font:12px var(--mono);width:100%;background:transparent;border:none;border-radius:0;color:var(--muted)}
+.ref.active{color:var(--ink);font-weight:bold}
+.pass{color:var(--green)}.fail{color:var(--red)}.other{color:var(--amber)}
+#plans{font-size:13px}
+#evidence,details{background:white;border:1px solid var(--line);border-radius:9px;margin-top:15px}
+#notes{max-height:340px;overflow:auto}
+#notes div{display:flex;align-items:center;gap:15px;flex-wrap:wrap;border-top:1px solid var(--line);padding:10px 0;font:13px var(--mono)}
+#notes div:first-child{margin-top:14px}
+#notes button,td button{font:inherit;border:none;padding:4px 0;text-align:left;text-decoration:underline;text-decoration-color:#a0b1a8;text-underline-offset:4px}
+summary{cursor:pointer;color:var(--ink);font-weight:600}
+table{width:100%;text-align:left;border-collapse:collapse;font:13px var(--mono)}
+td,th{padding:10px;border-bottom:1px solid var(--line)}
+td:first-child{width:52%}
+tr[data-i]{cursor:pointer}tr[data-i]:hover{background:#edf4ee}
+footer{justify-content:space-between;font-size:12px;padding:18px 0 30px}
+[hidden]{display:none!important}
+@media(max-width:920px){.grid{grid-template-columns:1fr}aside{border-left:0;border-top:1px solid var(--line)}#result{max-height:none}}
+@media(max-width:600px){header{height:55px}header small{display:none}.bar{margin:16px 0}h1{font-size:24px}nav{gap:10px}#choices{order:3;width:100%}#run{padding:9px 12px}.tabs button{padding:9px 10px}section,details,.legend,.graphbar{padding:14px}.legend{gap:10px}td,th{padding:6px}.viewport{min-height:235px}#status{font-size:12px}#notes div{gap:4px;align-items:flex-start;flex-direction:column}}
+</style>
+<header><svg viewBox="0 0 32 32" fill="none" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h5l15 20h6M3 26h5l15-20h6" stroke="#197153"/><path d="M3 16h6m14 0h6" stroke="#d45731"/></svg><b>MergePrism</b><span>/</span><code id="repo">Report</code><small>Local workspace</small></header>
+<main>
+<div class="bar"><h1>Merge review</h1><button id="save" disabled>↓ &nbsp; Export JSON</button></div>
+<nav id="tools"><div class="tabs"><button id="sim">Simulate</button><button id="past">History</button></div><div id="choices"></div><button id="run">Run checks</button></nav>
+<p id="error" role="alert"></p>
+<div class="grid">
+<article>
+<div class="graphbar"><h2>Combination map</h2><small id="status" aria-live="polite"></small></div>
+<div class="viewport"><p id="empty">Select at least two changes and run checks to compare their combinations.</p><svg id="space" aria-label="Combinations by number of changes"></svg></div>
+<div class="legend"><span class="pass">● Passed</span><span class="fail">◆ Failed</span><span class="other">▲ Inconclusive</span><small id="hint">Select a combination for details</small></div>
+</article>
+<aside><section><small id="kind">INSPECTOR</small><h2 id="title">No selection</h2><div id="result"></div></section>
+<section><h2>Merge order</h2><div id="plans">Run checks to compare orders.</div></section></aside>
+</div>
+<section id="evidence" hidden><h2 id="focus"></h2><div id="notes"></div></section>
+<details id="matrix" hidden><summary>Test matrix</summary><table><thead><tr><th>Changes</th><th>Result</th><th>Minimal</th></tr></thead><tbody id="rows"></tbody></table></details>
+<footer><span>MergePrism · Local analysis</span><span id="base"></span></footer>
+</main>
+<script>
+"use strict";
+const {config,report}={"report": {"junit": "prism.xml", "base": "af35ca1622fca586311f75064d426fbe39119561", "tips": {"workers": "0371213c47c4c4252524003669ec66c0948d65f7", "batch": "7ec8114eb55ff7612e6ae2312dfb43a37474a65f", "payload": "72d279da70e064f1cb6b6f14ed1da5627d348a63"}, "rows": [{"refs": [], "status": "pass", "runs": ["pass"], "tree": "b2cfb47bb3ad5864afbda0966415108c7701ad2c", "minimal": false, "issues": [], "findings": [], "files": [], "experiments": [], "counts": {"pass": 1}}, {"refs": ["workers"], "status": "pass", "runs": ["pass"], "tree": "d374e31b26003a715b715bf2d1d6166add3cd23f", "minimal": false, "issues": [], "findings": [], "files": [], "experiments": [], "counts": {"pass": 1}}, {"refs": ["batch"], "status": "pass", "runs": ["pass"], "tree": "1e8356c4373ea540996311cda7222f65ad207f94", "minimal": false, "issues": [], "findings": [], "files": [], "experiments": [], "counts": {"pass": 1}}, {"refs": ["payload"], "status": "pass", "runs": ["pass"], "tree": "0fc999ef0b917ea7ff0ed4055f342fbde87898c6", "minimal": false, "issues": [], "findings": [], "files": [], "experiments": [], "counts": {"pass": 1}}, {"refs": ["workers", "batch"], "status": "pass", "runs": ["pass"], "tree": "0736f98b1e470fda767a368f550439a89a886759", "minimal": false, "issues": [], "findings": [], "files": [], "experiments": [], "counts": {"pass": 1}}, {"refs": ["workers", "payload"], "status": "pass", "runs": ["pass"], "tree": "a8b50f668d3c80f2d789ab98b5b6ba3869ec4be8", "minimal": false, "issues": [], "findings": [], "files": [], "experiments": [], "counts": {"pass": 1}}, {"refs": ["batch", "payload"], "status": "pass", "runs": ["pass"], "tree": "32e27b60532096a38fb093df6ca9cd5165e47b5d", "minimal": false, "issues": [], "findings": [], "files": [], "experiments": [], "counts": {"pass": 1}}, {"refs": ["workers", "batch", "payload"], "status": "fail", "runs": ["fail"], "tree": "2eabee4b3d50236bff80acb6d2fa4cc1b5a45786", "minimal": true, "issues": [], "findings": [{"test": "MemoryLab::budget", "outcome": "failure", "runs": ["failure"], "minimal": true}], "files": ["batch", "payload", "workers"], "experiments": [{"path": "batch", "tree": "a8b50f668d3c80f2d789ab98b5b6ba3869ec4be8", "status": "pass", "recovered": ["MemoryLab::budget"]}, {"path": "payload", "tree": "0736f98b1e470fda767a368f550439a89a886759", "status": "pass", "recovered": ["MemoryLab::budget"]}, {"path": "workers", "tree": "32e27b60532096a38fb093df6ca9cd5165e47b5d", "status": "pass", "recovered": ["MemoryLab::budget"]}], "counts": {"failure": 1}}], "history": null, "plans": [], "planning": true, "probes": [{"refs": ["workers", "payload", "batch"], "status": "fail", "runs": ["fail"], "tree": "2eabee4b3d50236bff80acb6d2fa4cc1b5a45786", "minimal": false, "issues": [], "findings": [{"test": "MemoryLab::budget", "outcome": "failure", "runs": ["failure"], "minimal": false}], "files": [], "experiments": [], "counts": {"failure": 1}}, {"refs": ["batch", "workers"], "status": "pass", "runs": ["pass"], "tree": "0736f98b1e470fda767a368f550439a89a886759", "minimal": false, "issues": [], "findings": [], "files": [], "experiments": [], "counts": {"pass": 1}}, {"refs": ["batch", "workers", "payload"], "status": "fail", "runs": ["fail"], "tree": "2eabee4b3d50236bff80acb6d2fa4cc1b5a45786", "minimal": false, "issues": [], "findings": [{"test": "MemoryLab::budget", "outcome": "failure", "runs": ["failure"], "minimal": true}], "files": [], "experiments": [], "counts": {"failure": 1}}, {"refs": ["batch", "payload", "workers"], "status": "fail", "runs": ["fail"], "tree": "2eabee4b3d50236bff80acb6d2fa4cc1b5a45786", "minimal": false, "issues": [], "findings": [{"test": "MemoryLab::budget", "outcome": "failure", "runs": ["failure"], "minimal": false}], "files": [], "experiments": [], "counts": {"failure": 1}}, {"refs": ["payload", "workers"], "status": "pass", "runs": ["pass"], "tree": "a8b50f668d3c80f2d789ab98b5b6ba3869ec4be8", "minimal": false, "issues": [], "findings": [], "files": [], "experiments": [], "counts": {"pass": 1}}, {"refs": ["payload", "workers", "batch"], "status": "fail", "runs": ["fail"], "tree": "2eabee4b3d50236bff80acb6d2fa4cc1b5a45786", "minimal": false, "issues": [], "findings": [{"test": "MemoryLab::budget", "outcome": "failure", "runs": ["failure"], "minimal": false}], "files": [], "experiments": [], "counts": {"failure": 1}}, {"refs": ["payload", "batch"], "status": "pass", "runs": ["pass"], "tree": "32e27b60532096a38fb093df6ca9cd5165e47b5d", "minimal": false, "issues": [], "findings": [], "files": [], "experiments": [], "counts": {"pass": 1}}, {"refs": ["payload", "batch", "workers"], "status": "fail", "runs": ["fail"], "tree": "2eabee4b3d50236bff80acb6d2fa4cc1b5a45786", "minimal": false, "issues": [], "findings": [{"test": "MemoryLab::budget", "outcome": "failure", "runs": ["failure"], "minimal": true}], "files": [], "experiments": [], "counts": {"failure": 1}}]}, "config": null};
+const $=id=>document.getElementById(id);
+let data, replay=false, selected=0;
+function add(parent,tag,text,cls=""){
+ const el=document.createElement(tag);el.textContent=text;el.className=cls;parent.append(el);return el;
+}
+function svg(tag,attrs,parent=$("space")){
+ const el=document.createElementNS("http://www.w3.org/2000/svg",tag);
+ for(const [k,v] of Object.entries(attrs))el.setAttribute(k,v);
+ parent.append(el);return el;
+}
+const label=r=>r.refs.join(" + ")||"Base";
+const state=r=>["pass","fail"].includes(r.status)?r.status:"other";
+function draw(i){
+ selected=i;
+ const rows=data.rows, row=rows[i], n=Object.keys(data.tips).length;
+ const s=$("space");s.replaceChildren();
+ const refs=Object.keys(data.tips), points=[];
+ const width=(n+1)*178,height=Math.max(320,Math.max(...refs.map((_,k)=>rows.filter(r=>r.refs.length===k+1).length))*61+65);
+ s.setAttribute("viewBox","0 0 "+width+" "+height);
+ s.style.minWidth=width*.84+"px";
+ for(let k=0;k<=n;k++){
+   const layer=rows.filter(r=>r.refs.length===k), x=89+k*178;
+   svg("text",{x,y:25,"text-anchor":"middle",fill:"#65746d",style:"font:12px monospace"}).textContent=k===0?"BASE":k===n?"FULL MERGE":k===1?"SINGLE":k+" CHANGES";
+   layer.forEach((r,j)=>points.push([x,40+(height-40)*(j+.5)/layer.length]));
+ }
+ rows.forEach((r,j)=>rows.forEach((q,k)=>{
+   if(q.refs.length!==r.refs.length+1||!r.refs.every(x=>q.refs.includes(x)))return;
+   const active=i===j||i===k;
+   const [x,y]=points[j],[xx,yy]=points[k];
+   svg("path",{d:"M"+(x+44)+" "+y+" C"+(x+100)+" "+y+" "+(xx-100)+" "+yy+" "+(xx-44)+" "+yy,fill:"none",stroke:active?"#75887c":"#cbd4cd","stroke-width":active?2:1.25,opacity:n>4&&!active?.4:1});
+ }));
+ rows.forEach((r,j)=>{
+   const [x,y]=points[j],c={pass:"#147357",fail:"#b83621",other:"#845310"}[state(r)];
+   const g=svg("g",{transform:"translate("+x+" "+y+")",role:"button",tabindex:0,"aria-pressed":i===j,"aria-label":label(r)+" "+r.status});
+   svg("title",{},g).textContent=label(r)+" · "+r.status;
+   const numbers=r.refs.map(v=>refs.indexOf(v)+1).join(" + ");
+   let name=numbers.length>14?numbers.replaceAll(" ",""):numbers||"Base";
+   if(r.refs.length===1&&r.refs[0].length<=11)name+="  "+r.refs[0];
+   const w=Math.max(96,Math.min(158,name.length*7.4+40)), left=16-w/2;
+   svg("rect",{x:-w/2,y:-19,width:w,height:38,rx:6,fill:i===j?{pass:"#e4f3ec",fail:"#ffebe4",other:"#fff4db"}[state(r)]:"white",stroke:i===j?c:"#bfcac3","stroke-width":i===j?2:1.2},g);
+   svg("text",{x:left,y:4,"text-anchor":"middle",fill:c,style:"font:13px system-ui"},g).textContent={pass:"●",fail:"◆",other:"▲"}[state(r)];
+   svg("text",{x:9,y:4,"text-anchor":"middle",fill:i===j?c:"#19342a",style:"font:600 12px monospace"},g).textContent=name;
+   g.onclick=()=>draw(j);
+   g.onkeydown=e=>{if(["Enter"," "].includes(e.key)){e.preventDefault();draw(j);s.querySelectorAll("g")[j].focus()}};
+ });
+ $("kind").textContent=(row.minimal?"MINIMAL FAILURE":row.status.toUpperCase());
+ $("kind").className=state(row);
+ $("title").textContent=label(row);
+ $("result").scrollTop=0;
+ const out=$("result");out.replaceChildren();
+ if(row.minimal && row.refs.length)add(out,"p","Every smaller subset of these changes passed.");
+ if(row.tree)add(out,"small","Tree "+row.tree.slice(0,10));
+ if(row.runs.length>1||row.runs[0]!==row.status&&row.runs.length)add(out,"small","Process: "+row.runs.join(", "));
+ const counts=Object.entries(row.counts);
+ if(counts.length)add(out,"small",counts.map(([k,v])=>v+" "+k).join(" · "));
+ for(const issue of row.issues)add(out,"p",issue,"other");
+ for(const f of row.findings.filter(f=>f.minimal))add(out,"p",f.test+" · "+f.outcome,"fail");
+ if(row.experiments.length)add(out,"h3","Single-file retests");
+ for(const trial of row.experiments){
+   const line=add(out,"div","","trial");
+   add(line,"span","Restore "+trial.path);
+   const badge=add(line,"span",trial.status,state(trial));
+   if(trial.recovered.length){
+     const single=trial.recovered.length===1&&row.findings.length===1;
+     if(single)badge.textContent="recovered · "+trial.status;
+     else add(line,"small","Recovered "+trial.recovered.join(", "));
+   }
+ }
+ if(row.files.length>row.experiments.length)add(out,"p","Changed paths (up to 30): "+row.files.join(", "));
+ const commits=add(out,"details","");
+ add(commits,"summary","Commit IDs ("+refs.length+")");
+ Object.entries(data.tips).forEach(([ref,sha],k)=>{
+   const b=add(commits,"button",(k+1)+"   "+ref+" · "+sha.slice(0,8),row.refs.includes(ref)?"ref active":"ref");
+   b.onclick=()=>draw(rows.findIndex(r=>r.refs.length===1&&r.refs[0]===ref));
+ });
+}
+function show(d){
+ data=d;
+ $("empty").hidden=true;$("matrix").hidden=false;
+ $("base").textContent="Base "+d.base.slice(0,12);
+ $("save").disabled=false;
+ const count=d.rows.filter(r=>r.status==="pass").length;
+ $("status").textContent=count+" / "+d.rows.length+" passed · "+(d.history?"History":"Simulation");
+ $("plans").replaceChildren();
+ if(d.history)add($("plans"),"p","Release "+d.history.end.slice(0,9)+(d.history.matched?" · tree matched":" · tree mismatch"),d.history.matched?"pass":"fail");
+ for(const plan of d.plans)add($("plans"),"p",plan.join(" → "),"pass");
+ add($("plans"),"p",d.plans.length?"All prefixes passed. Final tree matches.":d.planning?"No order passed every step within the search budget.":"Run with --plan to verify orders.");
+ $("rows").replaceChildren();
+ d.rows.forEach((r,j)=>{
+   const tr=add($("rows"),"tr","");tr.dataset.i=j;tr.onclick=()=>draw(j);
+   add(add(tr,"td",""),"button",label(r));add(tr,"td",r.status,state(r));add(tr,"td",r.minimal?"Yes":"—");
+ });
+ const notes=$("notes");notes.replaceChildren();
+ $("evidence").hidden=!d.junit;
+ let first=-1,total=0;
+ d.rows.forEach((r,j)=>{
+   for(const f of r.findings){
+     if(f.minimal){total++;if(first<0)first=j}
+     const line=add(notes,"div","");
+
+     const jump=add(line,"button",label(r));
+     jump.onclick=()=>{draw(j);$("space").scrollIntoView({block:"center"})};
+     add(line,"span","  "+f.test+" · "+f.outcome+(f.minimal?" · minimal regression":"")+
+       (f.runs.length>1?" ("+f.runs.join(", ")+")":""),f.minimal?"fail":"other");
+   }
+ });
+ $("focus").textContent=total+" minimal test regression"+(total===1?"":"s");
+ const issue=d.rows.findIndex(r=>r.status!=="pass");
+ draw(first>=0?first:issue>=0?issue:d.rows.length-1);
+ const viewport=$("space").parentElement;
+ const node=$("space").querySelector('[aria-pressed=true]');
+ viewport.scrollLeft=node.getBoundingClientRect().left-viewport.getBoundingClientRect().left-viewport.clientWidth/2;
+ viewport.scrollTop=node.getBoundingClientRect().top-viewport.getBoundingClientRect().top-viewport.clientHeight/2;
+}
+$("save").onclick=()=>{
+ const a=document.createElement("a");a.download="mergeprism.json";
+ a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:"application/json"}));
+ a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+};
+function mode(history){
+ if(data)$("error").textContent="Selection changed. Run checks to update the report.";
+ replay=history;$("choices").replaceChildren();
+ $("past").setAttribute("aria-pressed",history);
+ $("sim").setAttribute("aria-pressed",!history);
+ $("past").classList.toggle("active",history);$("sim").classList.toggle("active",!history);
+ if(history)$("choices").textContent=config.history.join(" → ");
+ else for(const name of config.refs){
+   const l=add($("choices"),"label",name), box=document.createElement("input");
+   box.type="checkbox";box.checked=true;box.value=name;l.prepend(box);
+ }
+}
+function ready(){
+ const n=document.querySelectorAll("input:checked").length;
+ $("run").disabled=!replay&&n<2;
+ $("run").textContent=replay?"Replay history":n<2?"Select 2 or more":"Run checks";
+}
+$("choices").onchange=()=>{ready();if(data)$("error").textContent="Selection changed. Run checks to update the report."};
+async function run(){
+ const buttons=document.querySelectorAll("nav button,nav input");
+ buttons.forEach(b=>b.disabled=true);
+ $("run").textContent="Running…";$("error").textContent="";$("status").textContent="Testing snapshots…";
+ try{
+   const selection=replay?"history":Array.from(document.querySelectorAll("input:checked"),x=>x.value);
+   const resp=await fetch("/run",{method:"POST",headers:{"X-Prism":config.key},body:JSON.stringify(selection)});
+   const result=await resp.json();if(!resp.ok)throw Error(result);
+   show(result);
+ }catch(e){$("error").textContent=e.message;$("status").textContent="Run failed · previous results retained"}
+ finally{buttons.forEach(b=>b.disabled=false);ready()}
+}
+if(config){
+ $("repo").textContent=config.repo+(config.demo?" · Demo":"");$("sim").hidden=!config.refs.length;$("past").hidden=!config.history;
+ $("sim").onclick=()=>{mode(false);ready()};$("past").onclick=()=>{mode(true);ready()};$("run").onclick=run;
+ mode(!config.refs.length);ready();
+ if(config.demo){$("empty").textContent="Testing the sample repository…";run()}
+}else{$("tools").hidden=true;show(report)}
+</script>
+</html>
