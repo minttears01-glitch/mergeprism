@@ -1,5 +1,7 @@
 # MergePrism
 
+[公式サイト](https://minttears01-glitch.github.io/mergeprism/?lang=ja) ・ [操作デモ](https://minttears01-glitch.github.io/mergeprism/demo.html) ・ [実測レポート](https://minttears01-glitch.github.io/mergeprism/replay.html)
+
 複数の PR を同時に取り込むと、どの組み合わせでテストが壊れるかを調べます。
 2〜6 本の Git ブランチについて、共通祖先を含む全組み合わせを検証します。
 失敗した組み合わせのうち、そこから変更を1本以上取り除いた全パターンが成功したものに

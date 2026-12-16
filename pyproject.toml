@@ -24,5 +24,6 @@ packages = ["prism_ui"]
 prism_ui = ["*.html"]
 
 [project.urls]
+Homepage = "https://minttears01-glitch.github.io/mergeprism/"
 Repository = "https://github.com/minttears01-glitch/mergeprism"
 Issues = "https://github.com/minttears01-glitch/mergeprism/issues"

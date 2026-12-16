@@ -1,5 +1,7 @@
 # MergePrism
 
+[Website](https://minttears01-glitch.github.io/mergeprism/) · [Interactive demo](https://minttears01-glitch.github.io/mergeprism/demo.html) · [Real-world replay](https://minttears01-glitch.github.io/mergeprism/replay.html)
+
 [日本語](README.ja.md) · [Apache-2.0](LICENSE) · Python 3.10+ · Git 2.43+ · Linux / Windows / macOS
 
 **Which changes must land together to break a check?** Give MergePrism two to six
