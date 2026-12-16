@@ -27,3 +27,11 @@ or verdicts. Contributions are licensed under Apache-2.0.
 
 日本語の Issue・PR も歓迎します。実データの代わりに小さな再現例を添え、
 実行環境、期待した結果、実際の結果を記載してください。
+
+## Release files
+
+With Python 3.11+, setuptools and wheel installed, run
+`python tools/build_release.py v0.4.0` using the tag matching pyproject.toml.
+The wheel, offline demo and SHA256SUMS are written under dist. Publishing a
+GitHub release runs this build on its tag after the tests pass and attaches
+the files to that release.
