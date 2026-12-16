@@ -15,7 +15,7 @@ Python 3.10 以上と Git 2.43 以上を推奨します。次のコマンドで�
 Windows で Python のコマンドが py の場合は python を py に置き換えてください。
 
 ```sh
-git clone https://github.com/minttears01-glitch/oss_ntmi.git mergeprism
+git clone https://github.com/minttears01-glitch/mergeprism.git mergeprism
 cd mergeprism
 python -m prism_ui
 ```

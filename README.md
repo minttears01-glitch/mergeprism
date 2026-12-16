@@ -15,7 +15,7 @@ With Python 3.10+ and Git 2.43+ on your path, run the following commands.
 On Windows you can use `py` in place of `python`.
 
 ```sh
-git clone https://github.com/minttears01-glitch/oss_ntmi.git mergeprism
+git clone https://github.com/minttears01-glitch/mergeprism.git mergeprism
 cd mergeprism
 python -m prism_ui
 ```
